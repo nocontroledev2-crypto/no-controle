@@ -34,3 +34,37 @@ export type FinancialChange = {
   percentageDelta: number | null;
   direction: FinancialDirection;
 };
+
+export type FinancialGroup = {
+  name: string;
+  amount: number;
+  records: number;
+  share: number;
+};
+
+export type FinancialSnapshotSection = {
+  total: number;
+  records: number;
+  activeDates: number;
+  byCategory: FinancialGroup[];
+  bySubcategory: FinancialGroup[];
+  byPaymentMethod: FinancialGroup[];
+};
+
+export type FinancialSnapshotQuality = {
+  inputRecords: number;
+  acceptedRecords: number;
+  outsidePeriodRecords: number;
+  invalidDateRecords: number;
+  invalidAmountRecords: number;
+  normalizedCategoryRecords: number;
+  normalizedSubcategoryRecords: number;
+};
+
+export type FinancialSnapshot = {
+  period: FinancialDateRange;
+  realized: FinancialSnapshotSection;
+  scheduled: FinancialSnapshotSection;
+  projectedTotal: number;
+  quality: FinancialSnapshotQuality;
+};
