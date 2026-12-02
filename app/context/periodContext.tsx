@@ -8,16 +8,13 @@ import React, {
 
 import { supabase } from "../lib/supabase";
 
-export type Period =
-  | "today"
-  | "week"
-  | "weekPrev"
-  | "month"
-  | "monthPrev"
-  | "year"
-  | "lastYear"
-  | "all"
-  | "custom";
+import type {
+  Period,
+} from "./periodTypes";
+
+export type {
+  Period,
+} from "./periodTypes";
 
 type PeriodContextType = {
   period: Period;

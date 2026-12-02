@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": [
+      "node"
+    ],
+    "typeRoots": [
+      "/home/enxergai_adm/no-controle-expense-save-idempotency/node_modules/@types"
+    ],
+    "outDir": "./.financial-insights-test-dist",
+    "rootDir": "."
+  },
+  "include": [
+    "app/features/financial-insights/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}
