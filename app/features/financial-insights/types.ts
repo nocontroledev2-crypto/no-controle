@@ -68,3 +68,47 @@ export type FinancialSnapshot = {
   projectedTotal: number;
   quality: FinancialSnapshotQuality;
 };
+
+export type FinancialGroupPresence =
+  | "both"
+  | "current_only"
+  | "previous_only";
+
+export type FinancialGroupChange = {
+  name: string;
+  currentAmount: number;
+  previousAmount: number;
+  amountDelta: number;
+  percentageDelta: number | null;
+  direction: FinancialDirection;
+  currentShare: number;
+  previousShare: number;
+  shareDelta: number;
+  presence: FinancialGroupPresence;
+  comparable: boolean;
+};
+
+export type FinancialComparisonSection = {
+  currentTotal: number;
+  previousTotal: number;
+  totalChange: FinancialChange;
+  groups: FinancialGroupChange[];
+  largestIncrease:
+    FinancialGroupChange | null;
+  largestDecrease:
+    FinancialGroupChange | null;
+  unchanged:
+    FinancialGroupChange[];
+};
+
+export type FinancialComparison = {
+  currentPeriod: FinancialDateRange;
+  previousPeriod:
+    FinancialDateRange | null;
+  comparable: boolean;
+  unavailableReason?: string;
+  realized:
+    FinancialComparisonSection | null;
+  scheduled:
+    FinancialComparisonSection | null;
+};
