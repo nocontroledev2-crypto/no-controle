@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 import {
   resolveFinancialPeriod,
-} from "../periodResolver";
+} from "../../app/features/financial-insights/periodResolver";
 
 const today =
   new Date(2026, 11, 2, 15, 30);

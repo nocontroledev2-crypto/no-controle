@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {
   detectComparisonCandidates,
   detectSnapshotCandidates,
-} from "../insightDetectors";
+} from "../../app/features/financial-insights/insightDetectors";
 
 import type {
   FinancialComparison,
@@ -14,7 +14,7 @@ import type {
   FinancialGroupChange,
   FinancialSnapshot,
   FinancialSnapshotSection,
-} from "../types";
+} from "../../app/features/financial-insights/types";
 
 const currentPeriod:
   FinancialDateRange = {

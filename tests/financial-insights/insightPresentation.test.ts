@@ -4,12 +4,12 @@ import assert from "node:assert/strict";
 import {
   presentInsightCandidate,
   presentInsightCandidates,
-} from "../insightPresentation";
+} from "../../app/features/financial-insights/insightPresentation";
 
 import type {
   InsightCandidate,
   InsightCandidateType,
-} from "../insightCandidate";
+} from "../../app/features/financial-insights/insightCandidate";
 
 function candidate(
   partial:

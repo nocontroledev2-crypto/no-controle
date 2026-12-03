@@ -3,12 +3,12 @@ import assert from "node:assert/strict";
 
 import {
   rankInsightCandidates,
-} from "../insightRanking";
+} from "../../app/features/financial-insights/insightRanking";
 
 import type {
   InsightCandidate,
   InsightCandidateType,
-} from "../insightCandidate";
+} from "../../app/features/financial-insights/insightCandidate";
 
 function candidate(
   id: string,

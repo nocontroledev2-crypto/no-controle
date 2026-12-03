@@ -3,14 +3,14 @@ import assert from "node:assert/strict";
 
 import {
   compareFinancialSnapshots,
-} from "../financialComparison";
+} from "../../app/features/financial-insights/financialComparison";
 
 import type {
   FinancialDateRange,
   FinancialGroup,
   FinancialSnapshot,
   FinancialSnapshotSection,
-} from "../types";
+} from "../../app/features/financial-insights/types";
 
 function range(
   label: string

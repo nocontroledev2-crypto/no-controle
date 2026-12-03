@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 
 import {
   runExpenseFinancialInsights,
-} from "../expenseInsightsIntegration";
+} from "../../app/features/financial-insights/expenseInsightsIntegration";
 
 import type {
   ExpenseFinancialInput,
-} from "../expenseAdapter";
+} from "../../app/features/financial-insights/expenseAdapter";
 
 const today =
   new Date(2026, 11, 2, 15, 30);

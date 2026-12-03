@@ -3,15 +3,15 @@ import assert from "node:assert/strict";
 
 import {
   buildFinancialSnapshot,
-} from "../financialSnapshot";
+} from "../../app/features/financial-insights/financialSnapshot";
 
 import type {
   FinancialRecord,
-} from "../financialRecord";
+} from "../../app/features/financial-insights/financialRecord";
 
 import type {
   FinancialDateRange,
-} from "../types";
+} from "../../app/features/financial-insights/types";
 
 const period: FinancialDateRange = {
   startDate: "2026-12-01",

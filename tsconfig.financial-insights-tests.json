@@ -16,7 +16,8 @@
     "rootDir": "."
   },
   "include": [
-    "app/features/financial-insights/**/*.ts"
+    "app/features/financial-insights/**/*.ts",
+    "tests/financial-insights/**/*.test.ts"
   ],
   "exclude": [
     "node_modules"

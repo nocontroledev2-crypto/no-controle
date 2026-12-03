@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {
   expenseToFinancialRecord,
   expensesToFinancialRecords,
-} from "../expenseAdapter";
+} from "../../app/features/financial-insights/expenseAdapter";
 
 test("converte Expense completo para FinancialRecord", () => {
   const result =

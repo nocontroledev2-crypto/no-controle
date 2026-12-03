@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 
 import {
   calculateFinancialChange,
-} from "../financialChange";
+} from "../../app/features/financial-insights/financialChange";
 
 test("energia aumentou R$ 20,40 e 9,5%", () => {
   const result =
