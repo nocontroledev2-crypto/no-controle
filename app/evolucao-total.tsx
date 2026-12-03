@@ -2,7 +2,7 @@ import {
   useFocusEffect,
   useRouter,
 } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePeriod, type Period } from "./context/periodContext";
 import { usePrivacy } from "./context/privacyContext";
 
@@ -26,6 +26,9 @@ import { BarChart, LineChart } from "react-native-chart-kit";
 import { Text as SvgText } from "react-native-svg";
 import { openAndroidCustomPeriod } from "./helpers/androidCustomPeriod";
 import { getAllExpenses } from "./storage/expenseStorage";
+import {
+  runExpenseFinancialInsights,
+} from "./features/financial-insights/expenseInsightsIntegration";
 
 
 export default function EvolucaoTotal() {
@@ -68,6 +71,26 @@ export default function EvolucaoTotal() {
   );
 
  const now = new Date();
+
+ const financialInsights2 = useMemo(
+   () =>
+     runExpenseFinancialInsights({
+       expenses,
+       period,
+       today: new Date(),
+       customStartDate,
+       customEndDate,
+       insightLimit: 4,
+     }),
+   [
+     expenses,
+     period,
+     customStartDate,
+     customEndDate,
+   ]
+ );
+
+ void financialInsights2;
  const { width } = useWindowDimensions();
 
  const isMobile = width < 480;
