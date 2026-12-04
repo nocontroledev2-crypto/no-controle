@@ -53,7 +53,7 @@ export default function EvolucaoTotal() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [showInsightsPopup, setShowInsightsPopup] = useState(false);
   const [modoInsights, setModoInsights] = useState<
-  "essencial" | "completo" | "comparativo" | "aprendizado"
+  "essencial" | "completo" | "comparativo" | "aprendizado" | "descobertas2"
 >("essencial");
 
   const [chartType, setChartType] = useState<"line" | "bar">("bar");
@@ -90,7 +90,45 @@ export default function EvolucaoTotal() {
    ]
  );
 
- void financialInsights2;
+ const getFinancialInsights2TextLines = (): string[] => {
+   if (financialInsights2.insights.length === 0) {
+     return [
+       "✨ O Enxergaí ainda não encontrou uma descoberta segura para este período.",
+       "Continue registrando para aumentar a base de comparação.",
+     ];
+   }
+
+   return financialInsights2.insights.flatMap(
+     (insight, index) => {
+       const lines = [
+         `✨ ${insight.title}`,
+         insight.headline,
+         insight.explanation,
+       ];
+
+       if (insight.nextStep) {
+         lines.push(
+           `Próximo passo: ${insight.nextStep}`
+         );
+       }
+
+       if (insight.disclaimer) {
+         lines.push(
+           `Observação: ${insight.disclaimer}`
+         );
+       }
+
+       if (
+         index <
+         financialInsights2.insights.length - 1
+       ) {
+         lines.push("");
+       }
+
+       return lines;
+     }
+   );
+ };
  const { width } = useWindowDimensions();
 
  const isMobile = width < 480;
@@ -3611,7 +3649,9 @@ const protegerTextoFinanceiro = (texto: string) => {
 
 const getInsightsTextoCompleto = () => {
   const linhas =
-  modoInsights === "essencial"
+  modoInsights === "descobertas2"
+  ? getFinancialInsights2TextLines()
+  : modoInsights === "essencial"
     ? getInsightsTextLinesEssencial()
     : modoInsights === "comparativo"
     ? getInsightsTextLinesComparativo()
@@ -3632,7 +3672,9 @@ const getInsightsTextoCompleto = () => {
 const renderInsightsContent = () => (
   <>
     {(
-  modoInsights === "essencial"
+  modoInsights === "descobertas2"
+  ? getFinancialInsights2TextLines()
+  : modoInsights === "essencial"
     ? getInsightsTextLinesEssencial()
     : modoInsights === "comparativo"
     ? getInsightsTextLinesComparativo()
@@ -4322,6 +4364,25 @@ const labelX = Math.min(
       
 
 <View style={styles.insightsModeRow}>
+ <TouchableOpacity
+ style={[
+ styles.insightsModeButton,
+ modoInsights === "descobertas2" &&
+ styles.insightsModeButtonActive,
+ ]}
+ onPress={() => setModoInsights("descobertas2")}
+ >
+ <Text
+ style={[
+ styles.insightsModeText,
+ modoInsights === "descobertas2" &&
+ styles.insightsModeTextActive,
+ ]}
+ >
+ ✨ Descobertas 2.0
+ </Text>
+ </TouchableOpacity>
+
   <TouchableOpacity
     style={[
       styles.insightsModeButton,
@@ -4913,6 +4974,7 @@ insightsSectionLabel: {
 
 insightsModeRow: {
   flexDirection: "row",
+ flexWrap: "wrap",
   gap: 4,
   marginBottom: 0,
 },
