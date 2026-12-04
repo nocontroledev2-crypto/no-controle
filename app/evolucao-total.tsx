@@ -3669,28 +3669,117 @@ const getInsightsTextoCompleto = () => {
   ].join("\n");
 }; 
 
-const renderInsightsContent = () => (
-  <>
-    {(
-  modoInsights === "descobertas2"
-  ? getFinancialInsights2TextLines()
-  : modoInsights === "essencial"
-    ? getInsightsTextLinesEssencial()
-    : modoInsights === "comparativo"
-    ? getInsightsTextLinesComparativo()
-    : modoInsights === "aprendizado"
-    ? getInsightsTextLinesAprendizado()
-    : getInsightsTextLines()
-).map((linha, index) => (
-      <Text
-        key={`insight-popup-${index}`}
-        style={styles.insightItem}
-      >
-        {protegerTextoFinanceiro(linha)}
-      </Text>
-    ))}
-  </>
-);
+const getInsight2ToneStyle = (
+ tone: string
+) => {
+ if (tone === "attention") {
+ return styles.insight2CardAttention;
+ }
+
+ if (tone === "planning") {
+ return styles.insight2CardPlanning;
+ }
+
+ if (tone === "confirmation") {
+ return styles.insight2CardConfirmation;
+ }
+
+ if (tone === "stability") {
+ return styles.insight2CardStability;
+ }
+
+ return styles.insight2CardDiscovery;
+};
+
+const renderFinancialInsights2 = () => {
+ if (financialInsights2.insights.length === 0) {
+ return (
+ <View style={styles.insight2EmptyCard}>
+ <Text style={styles.insight2EmptyTitle}>
+ ✨ Nenhuma descoberta segura neste período
+ </Text>
+
+ <Text style={styles.insight2Explanation}>
+ Continue registrando para aumentar a base de comparação.
+ </Text>
+ </View>
+ );
+ }
+
+ return (
+ <View style={styles.insight2List}>
+ {financialInsights2.insights.map((insight) => (
+ <View
+ key={insight.id}
+ style={[
+ styles.insight2Card,
+ getInsight2ToneStyle(insight.tone),
+ ]}
+ >
+ <Text style={styles.insight2Title}>
+ ✨ {protegerTextoFinanceiro(insight.title)}
+ </Text>
+
+ <Text style={styles.insight2Headline}>
+ {protegerTextoFinanceiro(insight.headline)}
+ </Text>
+
+ <Text style={styles.insight2Explanation}>
+ {protegerTextoFinanceiro(insight.explanation)}
+ </Text>
+
+ {insight.nextStep ? (
+ <View style={styles.insight2NextStepBox}>
+ <Text style={styles.insight2NextStepLabel}>
+ Próximo passo
+ </Text>
+
+ <Text style={styles.insight2NextStepText}>
+ {protegerTextoFinanceiro(insight.nextStep)}
+ </Text>
+ </View>
+ ) : null}
+
+ {insight.disclaimer ? (
+ <Text style={styles.insight2Disclaimer}>
+ Observação: {protegerTextoFinanceiro(
+ insight.disclaimer
+ )}
+ </Text>
+ ) : null}
+ </View>
+ ))}
+ </View>
+ );
+};
+
+const renderInsightsContent = () => {
+ if (modoInsights === "descobertas2") {
+ return renderFinancialInsights2();
+ }
+
+ const linhas =
+ modoInsights === "essencial"
+ ? getInsightsTextLinesEssencial()
+ : modoInsights === "comparativo"
+ ? getInsightsTextLinesComparativo()
+ : modoInsights === "aprendizado"
+ ? getInsightsTextLinesAprendizado()
+ : getInsightsTextLines();
+
+ return (
+ <>
+ {linhas.map((linha, index) => (
+ <Text
+ key={`insight-popup-${index}`}
+ style={styles.insightItem}
+ >
+ {protegerTextoFinanceiro(linha)}
+ </Text>
+ ))}
+ </>
+ );
+};
 
 async function copiarInsightsTexto() {
   const texto = getInsightsTextoCompleto();
@@ -4822,6 +4911,104 @@ insightTitle: {
   fontWeight: "700",
   color: "#0A8F55",
   marginBottom: 10,
+},
+
+insight2List: {
+ gap: 12,
+ paddingBottom: 8,
+},
+
+insight2Card: {
+ backgroundColor: "#FFFFFF",
+ borderRadius: 16,
+ borderWidth: 1,
+ borderColor: "#DDE5E0",
+ borderLeftWidth: 5,
+ padding: 16,
+},
+
+insight2CardDiscovery: {
+ borderLeftColor: "#0A8F55",
+},
+
+insight2CardAttention: {
+ borderLeftColor: "#D97706",
+},
+
+insight2CardPlanning: {
+ borderLeftColor: "#2563EB",
+},
+
+insight2CardConfirmation: {
+ borderLeftColor: "#7C3AED",
+},
+
+insight2CardStability: {
+ borderLeftColor: "#64748B",
+},
+
+insight2Title: {
+ fontSize: 14,
+ fontWeight: "800",
+ color: "#244438",
+ marginBottom: 8,
+},
+
+insight2Headline: {
+ fontSize: 24,
+ lineHeight: 29,
+ fontWeight: "900",
+ color: "#0A8F55",
+ marginBottom: 8,
+},
+
+insight2Explanation: {
+ fontSize: 14,
+ lineHeight: 21,
+ color: "#4D6659",
+},
+
+insight2NextStepBox: {
+ backgroundColor: "#EEF7F3",
+ borderRadius: 12,
+ padding: 12,
+ marginTop: 12,
+},
+
+insight2NextStepLabel: {
+ fontSize: 11,
+ fontWeight: "800",
+ color: "#0A8F55",
+ textTransform: "uppercase",
+ marginBottom: 4,
+},
+
+insight2NextStepText: {
+ fontSize: 13,
+ lineHeight: 19,
+ color: "#395247",
+},
+
+insight2Disclaimer: {
+ fontSize: 12,
+ lineHeight: 18,
+ color: "#6B7C72",
+ marginTop: 10,
+},
+
+insight2EmptyCard: {
+ backgroundColor: "#F6FAF8",
+ borderRadius: 16,
+ borderWidth: 1,
+ borderColor: "#DDE5E0",
+ padding: 18,
+},
+
+insight2EmptyTitle: {
+ fontSize: 15,
+ fontWeight: "800",
+ color: "#0A8F55",
+ marginBottom: 8,
 },
 
 insightItem: {
