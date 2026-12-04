@@ -3708,11 +3708,14 @@ const renderFinancialInsights2 = () => {
 
  return (
  <View style={styles.insight2List}>
- {financialInsights2.insights.map((insight) => (
+ {financialInsights2.insights.map((insight, index) => (
  <View
  key={insight.id}
  style={[
  styles.insight2Card,
+ index === 0
+ ? styles.insight2CardPrimary
+ : styles.insight2CardSecondary,
  getInsight2ToneStyle(insight.tone),
  ]}
  >
@@ -3720,7 +3723,14 @@ const renderFinancialInsights2 = () => {
  ✨ {protegerTextoFinanceiro(insight.title)}
  </Text>
 
- <Text style={styles.insight2Headline}>
+ <Text
+  style={[
+  styles.insight2Headline,
+  index === 0
+  ? styles.insight2HeadlinePrimary
+  : styles.insight2HeadlineSecondary,
+  ]}
+ >
  {protegerTextoFinanceiro(insight.headline)}
  </Text>
 
@@ -4927,6 +4937,27 @@ insight2Card: {
  padding: 16,
 },
 
+
+insight2CardPrimary: {
+ backgroundColor: "#F6FBF8",
+ borderColor: "#B9DEC9",
+ padding: 18,
+},
+
+insight2CardSecondary: {
+ padding: 13,
+ borderRadius: 14,
+},
+
+insight2HeadlinePrimary: {
+ fontSize: 28,
+ lineHeight: 34,
+},
+
+insight2HeadlineSecondary: {
+ fontSize: 21,
+ lineHeight: 26,
+},
 insight2CardDiscovery: {
  borderLeftColor: "#0A8F55",
 },
