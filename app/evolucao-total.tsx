@@ -3691,6 +3691,14 @@ const getInsight2ToneStyle = (
  return styles.insight2CardDiscovery;
 };
 
+const financialInsights2PeriodLabel =
+ financialInsights2.comparison.comparable &&
+ financialInsights2.comparison.previousPeriod
+ ? `${financialInsights2.comparison.currentPeriod.label} × ${
+ financialInsights2.comparison.previousPeriod.label
+ }`
+ : null;
+
 const renderFinancialInsights2 = () => {
  if (financialInsights2.insights.length === 0) {
  return (
@@ -3708,6 +3716,16 @@ const renderFinancialInsights2 = () => {
 
  return (
  <View style={styles.insight2List}>
+ {financialInsights2PeriodLabel ? (
+ <View style={styles.insight2PeriodBadge}>
+ <Text style={styles.insight2PeriodCaption}>
+ Comparando
+ </Text>
+ <Text style={styles.insight2PeriodLabel}>
+ {financialInsights2PeriodLabel}
+ </Text>
+ </View>
+ ) : null}
  {financialInsights2.insights.map((insight, index) => (
  <View
  key={insight.id}
@@ -4921,6 +4939,28 @@ insightTitle: {
   fontWeight: "700",
   color: "#0A8F55",
   marginBottom: 10,
+},
+
+insight2PeriodBadge: {
+ backgroundColor: "#F4F7F5",
+ borderRadius: 12,
+ paddingVertical: 9,
+ paddingHorizontal: 12,
+},
+
+insight2PeriodCaption: {
+ fontSize: 10,
+ fontWeight: "800",
+ color: "#6B7C72",
+ textTransform: "uppercase",
+ marginBottom: 2,
+},
+
+insight2PeriodLabel: {
+ fontSize: 12,
+ fontWeight: "700",
+ color: "#395247",
+ lineHeight: 17,
 },
 
 insight2List: {
