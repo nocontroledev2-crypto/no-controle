@@ -56,7 +56,14 @@ export default function EvolucaoTotal() {
   "essencial" | "completo" | "comparativo" | "aprendizado" | "descobertas2"
 >("essencial");
 
-  const [chartType, setChartType] = useState<"line" | "bar">("bar");
+  const [
+ financialInsights2View,
+ setFinancialInsights2View,
+ ] = useState<"discoveries" | "compare">(
+ "discoveries"
+ );
+
+ const [chartType, setChartType] = useState<"line" | "bar">("bar");
   const [selectedPoint, setSelectedPoint] = useState<{
   label: string;
   value: number;
@@ -3699,7 +3706,7 @@ const financialInsights2PeriodLabel =
  }`
  : null;
 
-const renderFinancialInsights2 = () => {
+const renderFinancialInsights2Discoveries = () => {
  if (financialInsights2.insights.length === 0) {
  return (
  <View style={styles.insight2EmptyCard}>
@@ -3780,6 +3787,209 @@ const renderFinancialInsights2 = () => {
  </View>
  );
 };
+
+const renderFinancialInsights2Compare = () => {
+ const comparison = financialInsights2.comparison;
+ const realized = comparison.realized;
+
+ if (
+ !comparison.comparable ||
+ !comparison.previousPeriod ||
+ !realized
+ ) {
+ return (
+ <View style={styles.insight2EmptyCard}>
+ <Text style={styles.insight2EmptyTitle}>
+ ✨ Comparação não disponível neste período
+ </Text>
+ <Text style={styles.insight2Explanation}>
+ Escolha Este mês ou Mês passado para comparar
+ períodos equivalentes automaticamente.
+ </Text>
+ </View>
+ );
+ }
+
+ const decrease = realized.largestDecrease;
+ const increase = realized.largestIncrease;
+ const unchanged = realized.unchanged[0] ?? null;
+
+ if (!decrease && !increase && !unchanged) {
+ return (
+ <View style={styles.insight2EmptyCard}>
+ <Text style={styles.insight2EmptyTitle}>
+ ✨ Ainda não há mudanças seguras para comparar
+ </Text>
+ <Text style={styles.insight2Explanation}>
+ Continue registrando para formar uma base
+ comparável entre os períodos.
+ </Text>
+ </View>
+ );
+ }
+
+ const renderComparisonChange = (
+ item: typeof decrease,
+ kind: "decrease" | "increase"
+ ) => {
+ if (!item) {
+ return null;
+ }
+
+ const amountText =
+ `${kind === "decrease" ? "−" : "+"} ` +
+ formatarValorPrivado(
+ Math.abs(item.amountDelta)
+ );
+
+ const percentageText =
+ item.percentageDelta === null
+ ? null
+ : `${formatarPercentualVisivel(
+ Math.abs(item.percentageDelta)
+ )} ${
+ kind === "decrease"
+ ? "a menos"
+ : "a mais"
+ }`;
+
+ return (
+ <View style={styles.insight2CompareRow}>
+ <Text style={styles.insight2CompareName}>
+ {item.name}
+ </Text>
+
+ <Text
+ style={[
+ styles.insight2CompareAmount,
+ kind === "increase" &&
+ styles.insight2CompareAmountIncrease,
+ ]}
+ >
+ {amountText}
+ </Text>
+
+ {percentageText ? (
+ <Text style={styles.insight2ComparePercentage}>
+ {percentageText}
+ </Text>
+ ) : null}
+ </View>
+ );
+ };
+
+ return (
+ <View style={styles.insight2List}>
+ {financialInsights2PeriodLabel ? (
+ <View style={styles.insight2PeriodBadge}>
+ <Text style={styles.insight2PeriodCaption}>
+ Comparando
+ </Text>
+ <Text style={styles.insight2PeriodLabel}>
+ {financialInsights2PeriodLabel}
+ </Text>
+ </View>
+ ) : null}
+
+ <View style={styles.insight2CompareCard}>
+ <Text style={styles.insight2CompareTitle}>
+ {decrease && increase
+ ? `${decrease.name} caiu. ${increase.name} subiu.`
+ : "O que mudou entre os períodos"}
+ </Text>
+
+ {renderComparisonChange(
+ decrease,
+ "decrease"
+ )}
+
+ {renderComparisonChange(
+ increase,
+ "increase"
+ )}
+
+ <Text style={styles.insight2CompareHint}>
+ Mudanças diferentes que o total pode esconder.
+ </Text>
+ </View>
+
+ {unchanged ? (
+ <View style={styles.insight2StableCard}>
+ <Text style={styles.insight2StableLabel}>
+ Ficou igual
+ </Text>
+ <Text style={styles.insight2StableName}>
+ {unchanged.name}
+ </Text>
+ <Text style={styles.insight2StableValue}>
+ {formatarValorPrivado(
+ unchanged.currentAmount
+ )}
+ </Text>
+ <Text style={styles.insight2StableDescription}>
+ O mesmo valor nos dois períodos.
+ </Text>
+ </View>
+ ) : null}
+
+ <Text style={styles.insight2MethodNote}>
+ Sem registro não significa gasto zero.
+ </Text>
+ </View>
+ );
+};
+
+const renderFinancialInsights2 = () => (
+ <View style={styles.insight2Experience}>
+ <View style={styles.insight2CompareTabs}>
+ <TouchableOpacity
+ style={[
+ styles.insight2CompareTab,
+ financialInsights2View === "discoveries" &&
+ styles.insight2CompareTabActive,
+ ]}
+ onPress={() =>
+ setFinancialInsights2View("discoveries")
+ }
+ >
+ <Text
+ style={[
+ styles.insight2CompareTabText,
+ financialInsights2View === "discoveries" &&
+ styles.insight2CompareTabTextActive,
+ ]}
+ >
+ Descobertas
+ </Text>
+ </TouchableOpacity>
+
+ <TouchableOpacity
+ style={[
+ styles.insight2CompareTab,
+ financialInsights2View === "compare" &&
+ styles.insight2CompareTabActive,
+ ]}
+ onPress={() =>
+ setFinancialInsights2View("compare")
+ }
+ >
+ <Text
+ style={[
+ styles.insight2CompareTabText,
+ financialInsights2View === "compare" &&
+ styles.insight2CompareTabTextActive,
+ ]}
+ >
+ Comparar
+ </Text>
+ </TouchableOpacity>
+ </View>
+
+ {financialInsights2View === "compare"
+ ? renderFinancialInsights2Compare()
+ : renderFinancialInsights2Discoveries()}
+ </View>
+);
 
 const renderInsightsContent = () => {
  if (modoInsights === "descobertas2") {
@@ -4961,6 +5171,133 @@ insight2PeriodLabel: {
  fontWeight: "700",
  color: "#395247",
  lineHeight: 17,
+},
+
+insight2Experience: {
+ gap: 12,
+},
+
+insight2CompareTabs: {
+ flexDirection: "row",
+ borderWidth: 1,
+ borderColor: "#DDE5E0",
+ borderRadius: 12,
+ overflow: "hidden",
+},
+
+insight2CompareTab: {
+ flex: 1,
+ paddingVertical: 10,
+ alignItems: "center",
+ backgroundColor: "#FFFFFF",
+},
+
+insight2CompareTabActive: {
+ backgroundColor: "#0A8F55",
+},
+
+insight2CompareTabText: {
+ fontSize: 13,
+ fontWeight: "800",
+ color: "#395247",
+},
+
+insight2CompareTabTextActive: {
+ color: "#FFFFFF",
+},
+
+insight2CompareCard: {
+ backgroundColor: "#F6FBF8",
+ borderRadius: 16,
+ borderWidth: 1,
+ borderColor: "#B9DEC9",
+ padding: 18,
+},
+
+insight2CompareTitle: {
+ fontSize: 22,
+ lineHeight: 27,
+ fontWeight: "900",
+ color: "#143D2B",
+ marginBottom: 8,
+},
+
+insight2CompareRow: {
+ paddingVertical: 11,
+ borderBottomWidth: 1,
+ borderBottomColor: "#E1E9E4",
+},
+
+insight2CompareName: {
+ fontSize: 16,
+ fontWeight: "800",
+ color: "#243F34",
+},
+
+insight2CompareAmount: {
+ fontSize: 22,
+ fontWeight: "900",
+ color: "#0A8F55",
+ marginTop: 3,
+},
+
+insight2CompareAmountIncrease: {
+ color: "#C56A00",
+},
+
+insight2ComparePercentage: {
+ fontSize: 13,
+ color: "#4D6659",
+ marginTop: 2,
+},
+
+insight2CompareHint: {
+ fontSize: 13,
+ lineHeight: 18,
+ color: "#4D6659",
+ marginTop: 13,
+},
+
+insight2StableCard: {
+ backgroundColor: "#FFFFFF",
+ borderRadius: 14,
+ borderWidth: 1,
+ borderColor: "#DDE5E0",
+ padding: 14,
+},
+
+insight2StableLabel: {
+ fontSize: 11,
+ fontWeight: "800",
+ color: "#6B7C72",
+ textTransform: "uppercase",
+},
+
+insight2StableName: {
+ fontSize: 16,
+ fontWeight: "800",
+ color: "#243F34",
+ marginTop: 4,
+},
+
+insight2StableValue: {
+ fontSize: 22,
+ fontWeight: "900",
+ color: "#0A8F55",
+ marginTop: 3,
+},
+
+insight2StableDescription: {
+ fontSize: 12,
+ color: "#6B7C72",
+ marginTop: 3,
+},
+
+insight2MethodNote: {
+ fontSize: 12,
+ color: "#6B7C72",
+ textAlign: "center",
+ paddingVertical: 4,
 },
 
 insight2List: {
