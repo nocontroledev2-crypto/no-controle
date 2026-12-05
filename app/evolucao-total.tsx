@@ -3810,6 +3810,8 @@ const renderFinancialInsights2Compare = () => {
  );
  }
 
+ const previousPeriod = comparison.previousPeriod;
+
  const decrease = realized.largestDecrease;
  const increase = realized.largestIncrease;
  const unchanged = realized.unchanged[0] ?? null;
@@ -3853,6 +3855,21 @@ const renderFinancialInsights2Compare = () => {
  : "a mais"
  }`;
 
+
+ const maximumAmount = Math.max(
+ item.currentAmount,
+ item.previousAmount
+ );
+
+ const previousWidth =
+ maximumAmount > 0
+ ? (item.previousAmount / maximumAmount) * 100
+ : 0;
+
+ const currentWidth =
+ maximumAmount > 0
+ ? (item.currentAmount / maximumAmount) * 100
+ : 0;
  return (
  <View style={styles.insight2CompareRow}>
  <Text style={styles.insight2CompareName}>
@@ -3874,6 +3891,50 @@ const renderFinancialInsights2Compare = () => {
  {percentageText}
  </Text>
  ) : null}
+
+ <View style={styles.insight2BarsBox}>
+ <View style={styles.insight2BarItem}>
+ <View style={styles.insight2BarHeader}>
+ <Text style={styles.insight2BarLabel}>
+ {previousPeriod.label}
+ </Text>
+ <Text style={styles.insight2BarValue}>
+ {formatarValorPrivado(item.previousAmount)}
+ </Text>
+ </View>
+ <View style={styles.insight2BarTrack}>
+ <View
+ style={[
+ styles.insight2BarFillPrevious,
+ {
+ width: `${previousWidth}%` as `${number}%`,
+ },
+ ]}
+ />
+ </View>
+ </View>
+
+ <View style={styles.insight2BarItem}>
+ <View style={styles.insight2BarHeader}>
+ <Text style={styles.insight2BarLabel}>
+ {comparison.currentPeriod.label}
+ </Text>
+ <Text style={styles.insight2BarValue}>
+ {formatarValorPrivado(item.currentAmount)}
+ </Text>
+ </View>
+ <View style={styles.insight2BarTrack}>
+ <View
+ style={[
+ styles.insight2BarFillCurrent,
+ {
+ width: `${currentWidth}%` as `${number}%`,
+ },
+ ]}
+ />
+ </View>
+ </View>
+ </View>
  </View>
  );
  };
@@ -5249,6 +5310,53 @@ insight2ComparePercentage: {
  fontSize: 13,
  color: "#4D6659",
  marginTop: 2,
+},
+
+insight2BarsBox: {
+ gap: 9,
+ marginTop: 12,
+},
+
+insight2BarItem: {
+ gap: 5,
+},
+
+insight2BarHeader: {
+ flexDirection: "row",
+ justifyContent: "space-between",
+ alignItems: "flex-end",
+ gap: 8,
+},
+
+insight2BarLabel: {
+ flex: 1,
+ fontSize: 11,
+ color: "#6B7C72",
+},
+
+insight2BarValue: {
+ fontSize: 11,
+ fontWeight: "800",
+ color: "#395247",
+},
+
+insight2BarTrack: {
+ height: 9,
+ backgroundColor: "#E8EEEA",
+ borderRadius: 999,
+ overflow: "hidden",
+},
+
+insight2BarFillPrevious: {
+ height: 9,
+ backgroundColor: "#94A89E",
+ borderRadius: 999,
+},
+
+insight2BarFillCurrent: {
+ height: 9,
+ backgroundColor: "#0A8F55",
+ borderRadius: 999,
 },
 
 insight2CompareHint: {
