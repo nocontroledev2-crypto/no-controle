@@ -3792,6 +3792,17 @@ const renderFinancialInsights2Compare = () => {
  const comparison = financialInsights2.comparison;
  const realized = comparison.realized;
 
+ const comparisonMethodText =
+ financialInsights2.period.strategy ===
+ "previous_equal_interval"
+ ? "Período em andamento: comparamos com o mesmo intervalo anterior."
+ : financialInsights2.period.strategy ===
+ "same_interval_previous_year"
+ ? "Comparamos com o mesmo intervalo do ano anterior."
+ : "Período encerrado: comparamos com o período anterior completo.";
+
+
+
  if (
  !comparison.comparable ||
  !comparison.previousPeriod ||
@@ -3992,6 +4003,18 @@ const renderFinancialInsights2Compare = () => {
  </Text>
  </View>
  ) : null}
+
+ <View style={styles.insight2MethodCard}>
+ <Text style={styles.insight2MethodTitle}>
+ Como comparamos
+ </Text>
+ <Text style={styles.insight2MethodText}>
+ {comparisonMethodText}
+ </Text>
+ <Text style={styles.insight2MethodText}>
+ Ausência de registro não é valor zero.
+ </Text>
+ </View>
 
  <Text style={styles.insight2MethodNote}>
  Sem registro não significa gasto zero.
@@ -5399,6 +5422,28 @@ insight2StableDescription: {
  fontSize: 12,
  color: "#6B7C72",
  marginTop: 3,
+},
+
+insight2MethodCard: {
+ backgroundColor: "#F4F7F5",
+ borderRadius: 14,
+ borderWidth: 1,
+ borderColor: "#DDE5E0",
+ padding: 14,
+},
+
+insight2MethodTitle: {
+ fontSize: 14,
+ fontWeight: "800",
+ color: "#244438",
+ marginBottom: 6,
+},
+
+insight2MethodText: {
+ fontSize: 12,
+ lineHeight: 18,
+ color: "#6B7C72",
+ marginTop: 2,
 },
 
 insight2MethodNote: {
