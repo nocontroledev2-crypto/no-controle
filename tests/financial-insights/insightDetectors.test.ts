@@ -115,6 +115,8 @@ function comparison(
     currentPeriod,
     previousPeriod,
     comparable: true,
+ allRecords:
+ comparisonSection(groups),
     realized:
       comparisonSection(groups),
     scheduled:
@@ -434,6 +436,7 @@ test("comparacao indisponivel nao gera falsos candidatos", () => {
       comparable: false,
       unavailableReason:
         "Sem comparação automática.",
+ allRecords: null,
       realized: null,
       scheduled: null,
     };

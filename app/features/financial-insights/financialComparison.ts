@@ -223,6 +223,7 @@ export function compareFinancialSnapshots({
       comparable: false,
       unavailableReason:
         "O período selecionado não possui comparação automática.",
+ allRecords: null,
       realized: null,
       scheduled: null,
     };
@@ -234,6 +235,12 @@ export function compareFinancialSnapshots({
     previousPeriod:
       previous.period,
     comparable: true,
+ allRecords: buildSection(
+ current.allRecords.total,
+ previous.allRecords.total,
+ current.allRecords.byCategory,
+ previous.allRecords.byCategory
+ ),
     realized: buildSection(
       current.realized.total,
       previous.realized.total,

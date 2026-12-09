@@ -458,6 +458,30 @@ test("compara programados de forma separada", () => {
     transport?.comparable,
     false
   );
+ const allTransport =
+ result.allRecords?.groups.find(
+ (item) => item.name === "Transporte"
+ );
+
+ assert.equal(
+ result.allRecords?.currentTotal,
+ 727.94
+ );
+
+ assert.equal(
+ result.allRecords?.previousTotal,
+ 1000
+ );
+
+ assert.equal(
+ allTransport?.presence,
+ "current_only"
+ );
+
+ assert.equal(
+ allTransport?.currentAmount,
+ 598.25
+ );
 });
 
 test("personalizado retorna motivo explicito", () => {

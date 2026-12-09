@@ -108,6 +108,8 @@ export type FinancialComparison = {
     FinancialDateRange | null;
   comparable: boolean;
   unavailableReason?: string;
+ allRecords:
+ FinancialComparisonSection | null;
   realized:
     FinancialComparisonSection | null;
   scheduled:
