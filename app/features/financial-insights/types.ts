@@ -63,6 +63,7 @@ export type FinancialSnapshotQuality = {
 
 export type FinancialSnapshot = {
   period: FinancialDateRange;
+ allRecords: FinancialSnapshotSection;
   realized: FinancialSnapshotSection;
   scheduled: FinancialSnapshotSection;
   projectedTotal: number;

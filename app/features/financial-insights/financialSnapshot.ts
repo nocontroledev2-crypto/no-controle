@@ -264,6 +264,8 @@ export function buildFinancialSnapshot({
     0
   );
 
+ const allRecords =
+ createMutableSection();
   const realized =
     createMutableSection();
 
@@ -337,10 +339,31 @@ export function buildFinancialSnapshot({
         ? scheduled
         : realized;
 
-    const normalizedAmount =
-      roundCurrency(amount);
-
-    target.total += normalizedAmount;
+ const normalizedAmount =
+ roundCurrency(amount);
+ allRecords.total += normalizedAmount;
+ allRecords.records += 1;
+ allRecords.dates.add(
+ formatDateKey(recordDate)
+ );
+ addToGroup(
+ allRecords.categories,
+ category.name,
+ normalizedAmount
+ );
+ addToGroup(
+ allRecords.subcategories,
+ category.name + " / " + subcategory.name,
+ normalizedAmount
+ );
+ addToGroup(
+ allRecords.paymentMethods,
+ paymentMethodLabel(
+ record.paymentMethod
+ ),
+ normalizedAmount
+ );
+ target.total += normalizedAmount;
     target.records += 1;
     target.dates.add(
       formatDateKey(recordDate)
@@ -371,6 +394,9 @@ export function buildFinancialSnapshot({
     quality.acceptedRecords += 1;
   }
 
+ const allRecordsFinal =
+ finalizeSection(allRecords);
+
   const realizedFinal =
     finalizeSection(realized);
 
@@ -379,6 +405,7 @@ export function buildFinancialSnapshot({
 
   return {
     period,
+ allRecords: allRecordsFinal,
     realized: realizedFinal,
     scheduled: scheduledFinal,
     projectedTotal:

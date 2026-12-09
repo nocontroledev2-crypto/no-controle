@@ -95,6 +95,22 @@ test("separa realizado e programado", () => {
     snapshot.scheduled.records,
     1
   );
+ assert.equal(
+ snapshot.allRecords.total,
+ 150
+ );
+ assert.equal(
+ snapshot.allRecords.records,
+ 2
+ );
+ assert.equal(
+ snapshot.allRecords.byCategory.find((item) => item.name === "Alimentação")?.amount,
+ 100
+ );
+ assert.equal(
+ snapshot.allRecords.byCategory.find((item) => item.name === "Transporte")?.amount,
+ 50
+ );
 });
 
 test("reproduz os R$ 727,94 programados de dezembro", () => {

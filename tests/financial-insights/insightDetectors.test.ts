@@ -163,6 +163,7 @@ function snapshot(
       label: "dezembro de 2026",
       complete: false,
     },
+ allRecords: scheduled,
     realized:
       section(0, 0, 0, []),
     scheduled,

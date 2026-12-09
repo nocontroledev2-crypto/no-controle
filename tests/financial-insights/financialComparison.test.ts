@@ -68,6 +68,10 @@ function snapshot(
 ): FinancialSnapshot {
   return {
     period: range(label),
+ allRecords:
+ scheduled.total > 0
+ ? scheduled
+ : realized,
     realized,
     scheduled,
     projectedTotal:
