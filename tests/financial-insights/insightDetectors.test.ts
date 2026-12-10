@@ -108,20 +108,23 @@ function comparisonSection(
 }
 
 function comparison(
-  groups:
-    FinancialGroupChange[]
+ allRecordGroups:
+ FinancialGroupChange[],
+ realizedGroups:
+ FinancialGroupChange[] =
+ allRecordGroups
 ): FinancialComparison {
-  return {
-    currentPeriod,
-    previousPeriod,
-    comparable: true,
+ return {
+ currentPeriod,
+ previousPeriod,
+ comparable: true,
  allRecords:
- comparisonSection(groups),
-    realized:
-      comparisonSection(groups),
-    scheduled:
-      comparisonSection([]),
-  };
+ comparisonSection(allRecordGroups),
+ realized:
+ comparisonSection(realizedGroups),
+ scheduled:
+ comparisonSection([]),
+ };
 }
 
 function group(
@@ -450,4 +453,79 @@ test("comparacao indisponivel nao gera falsos candidatos", () => {
     result,
     []
   );
+});
+
+test("seleciona all records por padrao e preserva ate hoje", () => {
+ const allRecordsGroups = [
+ change({
+ name: "Educação",
+ currentAmount: 4178.48,
+ previousAmount: 1500,
+ amountDelta: 2678.48,
+ percentageDelta: 178.6,
+ direction: "increase",
+ }),
+ ];
+
+ const realizedGroups = [
+ change({
+ name: "Financeiro",
+ currentAmount: 3.49,
+ previousAmount: 11.9,
+ amountDelta: -18.41,
+ percentageDelta: -70.7,
+ direction: "decrease",
+ }),
+ ];
+
+ const financialComparison =
+ comparison(
+ allRecordsGroups,
+ realizedGroups
+ );
+
+ const defaultResult =
+ detectComparisonCandidates({
+ comparison:
+ financialComparison,
+ });
+
+ const allRecordsResult =
+ detectComparisonCandidates({
+ comparison:
+ financialComparison,
+ dataMode: "all_records",
+ });
+
+ const toDateResult =
+ detectComparisonCandidates({
+ comparison:
+ financialComparison,
+ dataMode: "to_date",
+ });
+
+ assert.equal(
+ defaultResult[0]?.subject,
+ "Educação"
+ );
+
+ assert.equal(
+ allRecordsResult[0]?.subject,
+ "Educação"
+ );
+
+ assert.equal(
+ toDateResult[0]?.subject,
+ "Financeiro"
+ );
+
+ assert.equal(
+ defaultResult[0]?.type,
+ "largest_increase"
+ );
+
+ assert.equal(
+ toDateResult[0]?.type,
+ "largest_decrease"
+ );
 });

@@ -8,8 +8,13 @@ import type {
   FinancialSnapshot,
 } from "./types";
 
+export type FinancialInsightsDataMode =
+ | "all_records"
+ | "to_date";
+
 type DetectComparisonCandidatesParams = {
   comparison: FinancialComparison;
+ dataMode?: FinancialInsightsDataMode;
   minimumAmountDelta?: number;
   minimumPercentageDelta?: number;
 };
@@ -84,22 +89,29 @@ function comparisonCandidate(
 
 export function detectComparisonCandidates({
   comparison,
+ dataMode = "all_records",
   minimumAmountDelta = 10,
   minimumPercentageDelta = 5,
 }: DetectComparisonCandidatesParams):
   InsightCandidate[] {
-  if (
-    !comparison.comparable ||
-    !comparison.realized
-  ) {
-    return [];
-  }
+ const comparisonSection =
+ dataMode === "all_records"
+ ? comparison.allRecords
+ : comparison.realized;
+
+ if (
+ !comparison.comparable ||
+ !comparisonSection
+ ) {
+ return [];
+ }
+
 
   const candidates:
     InsightCandidate[] = [];
 
   const increase =
-    comparison.realized
+    comparisonSection
       .largestIncrease;
 
   if (
@@ -120,7 +132,7 @@ export function detectComparisonCandidates({
   }
 
   const decrease =
-    comparison.realized
+    comparisonSection
       .largestDecrease;
 
   if (
@@ -141,7 +153,7 @@ export function detectComparisonCandidates({
   }
 
   const unchanged =
-    comparison.realized
+    comparisonSection
       .unchanged[0];
 
   if (unchanged) {
@@ -174,7 +186,7 @@ export function detectComparisonCandidates({
 
   for (
     const group of
-    comparison.realized.groups
+    comparisonSection.groups
   ) {
     if (
       group.presence === "both"
