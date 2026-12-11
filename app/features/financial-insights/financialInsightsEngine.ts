@@ -220,6 +220,7 @@ export function runFinancialInsights({
         currentSnapshot,
     }),
     ...detectComparisonCandidates({
+ dataMode: "all_records",
       comparison,
     }),
   ];
