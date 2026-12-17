@@ -144,6 +144,66 @@ import type {
   InsightPresentation,
 } from "./insightPresentation";
 
+function resolvePreviousSnapshotPeriod(
+ period: Period,
+ comparableRange: FinancialDateRange
+): FinancialDateRange {
+ const [
+ yearText,
+ monthText,
+ dayText,
+ ] = comparableRange.startDate.split("-");
+
+ const year = Number(yearText);
+ const month = Number(monthText);
+ const day = Number(dayText);
+
+ if (period === "week") {
+ return {
+ ...comparableRange,
+ label: "Semana passada",
+ endDate:
+ formatDateKey(
+ endOfWeek(
+ new Date(year, month - 1, day)
+ )
+ ),
+ };
+ }
+
+ if (period === "month") {
+ return {
+ ...comparableRange,
+ label:
+ comparableRange.label.replace(
+ "Mesmo intervalo de ",
+ ""
+ ),
+ endDate:
+ formatDateKey(
+ new Date(year, month, 0)
+ ),
+ };
+ }
+
+ if (period === "year") {
+ return {
+ ...comparableRange,
+ label:
+ comparableRange.label.replace(
+ "Mesmo intervalo de ",
+ ""
+ ),
+ endDate:
+ formatDateKey(
+ new Date(year, 11, 31)
+ ),
+ };
+ }
+
+ return comparableRange;
+}
+
 export type RunFinancialInsightsParams = {
   records: FinancialRecord[];
   period: Period;
@@ -196,15 +256,23 @@ export function runFinancialInsights({
       today,
     });
 
-  const previousSnapshot =
-    resolvedPeriod.previous
-      ? buildFinancialSnapshot({
-          records,
-          period:
-            resolvedPeriod.previous,
-          today,
-        })
-      : null;
+ const previousSnapshotPeriod =
+ resolvedPeriod.previous
+ ? resolvePreviousSnapshotPeriod(
+ period,
+ resolvedPeriod.previous
+ )
+ : null;
+
+ const previousSnapshot =
+ previousSnapshotPeriod
+ ? buildFinancialSnapshot({
+ records,
+ period:
+ previousSnapshotPeriod,
+ today,
+ })
+ : null;
 
   const comparison =
     compareFinancialSnapshots({

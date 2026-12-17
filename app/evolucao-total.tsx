@@ -3790,15 +3790,15 @@ const renderFinancialInsights2Discoveries = () => {
 
 const renderFinancialInsights2Compare = () => {
  const comparison = financialInsights2.comparison;
- const realized = comparison.realized;
+ const allRecords = comparison.allRecords;
 
  const comparisonMethodText =
  financialInsights2.period.strategy ===
  "previous_equal_interval"
- ? "Período em andamento: comparamos com o mesmo intervalo anterior."
+ ? "Comparamos o período completo com o período anterior completo, incluindo valores realizados e programados."
  : financialInsights2.period.strategy ===
  "same_interval_previous_year"
- ? "Comparamos com o mesmo intervalo do ano anterior."
+ ? "Comparamos o ano completo com o ano anterior completo, incluindo valores realizados e programados."
  : "Período encerrado: comparamos com o período anterior completo.";
 
 
@@ -3806,7 +3806,7 @@ const renderFinancialInsights2Compare = () => {
  if (
  !comparison.comparable ||
  !comparison.previousPeriod ||
- !realized
+ !allRecords
  ) {
  return (
  <View style={styles.insight2EmptyCard}>
@@ -3823,9 +3823,9 @@ const renderFinancialInsights2Compare = () => {
 
  const previousPeriod = comparison.previousPeriod;
 
- const decrease = realized.largestDecrease;
- const increase = realized.largestIncrease;
- const unchanged = realized.unchanged[0] ?? null;
+ const decrease = allRecords.largestDecrease;
+ const increase = allRecords.largestIncrease;
+ const unchanged = allRecords.unchanged[0] ?? null;
 
  if (!decrease && !increase && !unchanged) {
  return (

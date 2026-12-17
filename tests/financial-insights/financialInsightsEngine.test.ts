@@ -324,3 +324,115 @@ test("mesmos dados produzem exatamente o mesmo resultado", () => {
     second
   );
 });
+
+test("este mes compara meses completos no modo all records", () => {
+ const result =
+ runFinancialInsights({
+ period: "month",
+ today,
+ records: [
+ record(
+ "nov-education",
+ 1500,
+ "Educação",
+ "2026-11-15"
+ ),
+ record(
+ "dec-education",
+ 4178.48,
+ "Educação",
+ "2026-12-15"
+ ),
+ ],
+ });
+
+ assert.equal(
+ result.currentSnapshot.period.endDate,
+ "2026-12-31"
+ );
+
+ assert.equal(
+ result.previousSnapshot?.period.endDate,
+ "2026-11-30"
+ );
+
+ assert.equal(
+ result.comparison.allRecords?.currentTotal,
+ 4178.48
+ );
+
+ assert.equal(
+ result.previousSnapshot?.period.label,
+ "novembro de 2026"
+ );
+
+ assert.equal(
+ result.comparison.allRecords?.previousTotal,
+ 1500
+ );
+
+ assert.equal(
+ result.insights[0]?.subject,
+ "Educação"
+ );
+});
+
+test("esta semana compara semanas completas", () => {
+ const result = runFinancialInsights({
+ period: "week",
+ today,
+ records: [
+ record("nov", 850, "Transporte", "2026-11-28"),
+ record("dec", 1200, "Transporte", "2026-12-05"),
+ ],
+ });
+
+ assert.equal(
+ result.currentSnapshot.period.endDate,
+ "2026-12-06"
+ );
+ assert.equal(
+ result.previousSnapshot?.period.endDate,
+ "2026-11-29"
+ );
+ assert.equal(
+ result.comparison.allRecords?.currentTotal,
+ 1200
+ );
+ assert.equal(
+ result.comparison.allRecords?.previousTotal,
+ 850
+ );
+});
+
+test("este ano compara anos completos", () => {
+ const result = runFinancialInsights({
+ period: "year",
+ today,
+ records: [
+ record("2025", 1500, "Educação", "2025-12-15"),
+ record("2026", 2500, "Educação", "2026-12-15"),
+ ],
+ });
+
+ assert.equal(
+ result.currentSnapshot.period.endDate,
+ "2026-12-31"
+ );
+ assert.equal(
+ result.previousSnapshot?.period.endDate,
+ "2025-12-31"
+ );
+ assert.equal(
+ result.comparison.allRecords?.currentTotal,
+ 2500
+ );
+ assert.equal(
+ result.comparison.allRecords?.previousTotal,
+ 1500
+ );
+ assert.equal(
+ result.previousSnapshot?.period.label,
+ "2025"
+ );
+});
