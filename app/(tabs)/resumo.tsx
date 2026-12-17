@@ -15,7 +15,7 @@ import { usePrivacy } from "../context/privacyContext";
 
 import AuthRequiredCard from "../components/AuthRequiredCard";
 import { getCurrentUser } from "../services/authService";
-import { getAllExpenses } from "../storage/expenseStorage";
+import { getAllExpenses, type Expense } from "../storage/expenseStorage";
 
 function parseDateSafe(dateStr: string) {
   const [ano, mes, dia] = dateStr.split("-");
@@ -52,12 +52,6 @@ type Period =
   | "all"
   | "custom";
 
-type Expense = {
-  id: string;
-  valor: number;
-  categoria: string;
-  data: string;
-};
 
 /* =============================== */
 
