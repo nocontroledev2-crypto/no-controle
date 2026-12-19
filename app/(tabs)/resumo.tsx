@@ -16,6 +16,8 @@ import { usePrivacy } from "../context/privacyContext";
 import AuthRequiredCard from "../components/AuthRequiredCard";
 import { getCurrentUser } from "../services/authService";
 import { getAllExpenses, type Expense } from "../storage/expenseStorage";
+import { FinancialInsightsView } from "../components/financial-insights/FinancialInsightsView";
+import { runExpenseFinancialInsights } from "../features/financial-insights/expenseInsightsIntegration";
 
 function parseDateSafe(dateStr: string) {
   const [ano, mes, dia] = dateStr.split("-");
@@ -75,6 +77,7 @@ export default function Resumo() {
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [usuarioLogado, setUsuarioLogado] = useState<boolean | null>(null);
   const [menuAberto, setMenuAberto] = useState(false);
+  const [insightsView, setInsightsView] = useState<"discoveries" | "compare">("discoveries");
   
 
 
@@ -97,6 +100,18 @@ export default function Resumo() {
     const now = new Date();
     const { width } = useWindowDimensions();
     const isMobile = width < 480;
+
+  const financialInsights2 = useMemo(
+    () => runExpenseFinancialInsights({
+      expenses,
+      period,
+      today: new Date(),
+      customStartDate,
+      customEndDate,
+      insightLimit: 4,
+    }),
+    [expenses, period, customStartDate, customEndDate]
+  );
 
   
    useFocusEffect(
@@ -583,6 +598,19 @@ if (usuarioLogado === false) {
        contentContainerStyle={styles.contentScrollContainer}
        showsVerticalScrollIndicator={false}
        >
+
+      <FinancialInsightsView
+        result={financialInsights2}
+        mode={insightsView}
+        onModeChange={setInsightsView}
+        privacyEnabled={ocultarValores}
+        formatMoney={formatarValorGlobal}
+        formatPercentage={formatarPercentualVisivel}
+        protectText={(text) => ocultarValores
+          ? text.replace(/R\$\s*[\d.]+,\d{2}/g, formatarValorGlobal(0))
+                .replace(/\d+(?:[.,]\d+)?%/g, formatarPercentualVisivel(0))
+          : text}
+      />
 
       <View style={styles.row}>
       
