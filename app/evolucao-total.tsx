@@ -31,6 +31,8 @@ import {
 } from "./features/financial-insights/expenseInsightsIntegration";
 
 
+import { FinancialInsightsView } from "./components/financial-insights/FinancialInsightsView";
+
 export default function EvolucaoTotal() {
   const router = useRouter();
 
@@ -4024,55 +4026,15 @@ const renderFinancialInsights2Compare = () => {
 };
 
 const renderFinancialInsights2 = () => (
- <View style={styles.insight2Experience}>
- <View style={styles.insight2CompareTabs}>
- <TouchableOpacity
- style={[
- styles.insight2CompareTab,
- financialInsights2View === "discoveries" &&
- styles.insight2CompareTabActive,
- ]}
- onPress={() =>
- setFinancialInsights2View("discoveries")
- }
- >
- <Text
- style={[
- styles.insight2CompareTabText,
- financialInsights2View === "discoveries" &&
- styles.insight2CompareTabTextActive,
- ]}
- >
- Descobertas
- </Text>
- </TouchableOpacity>
-
- <TouchableOpacity
- style={[
- styles.insight2CompareTab,
- financialInsights2View === "compare" &&
- styles.insight2CompareTabActive,
- ]}
- onPress={() =>
- setFinancialInsights2View("compare")
- }
- >
- <Text
- style={[
- styles.insight2CompareTabText,
- financialInsights2View === "compare" &&
- styles.insight2CompareTabTextActive,
- ]}
- >
- Comparar
- </Text>
- </TouchableOpacity>
- </View>
-
- {financialInsights2View === "compare"
- ? renderFinancialInsights2Compare()
- : renderFinancialInsights2Discoveries()}
- </View>
+ <FinancialInsightsView
+ result={financialInsights2}
+ mode={financialInsights2View}
+ onModeChange={setFinancialInsights2View}
+ privacyEnabled={ocultarValores}
+ formatMoney={formatarValorPrivado}
+ formatPercentage={formatarPercentualVisivel}
+ protectText={protegerTextoFinanceiro}
+ />
 );
 
 const renderInsightsContent = () => {
