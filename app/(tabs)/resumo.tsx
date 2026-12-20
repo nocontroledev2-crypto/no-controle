@@ -78,6 +78,7 @@ export default function Resumo() {
   const [usuarioLogado, setUsuarioLogado] = useState<boolean | null>(null);
   const [menuAberto, setMenuAberto] = useState(false);
   const [insightsView, setInsightsView] = useState<"discoveries" | "compare">("discoveries");
+  const [mostrarDetalhes, setMostrarDetalhes] = useState(false);
   
 
 
@@ -650,6 +651,19 @@ if (usuarioLogado === false) {
       </View>
 
 
+      <TouchableOpacity
+        onPress={() => setMostrarDetalhes(!mostrarDetalhes)}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: mostrarDetalhes }}
+        style={{ padding: 14, alignItems: "center" }}
+      >
+        <Text style={{ color: "#0A8F55", fontWeight: "700" }}>
+          {mostrarDetalhes ? "Ver menos detalhes ▲" : "Ver mais detalhes ▼"}
+        </Text>
+      </TouchableOpacity>
+
+      {mostrarDetalhes && (
+      <View>
        {mostrarComparacao && (
   <Card title="📈 Comparativo">
     <Text
@@ -763,6 +777,8 @@ if (usuarioLogado === false) {
 
 )}
 
+      </View>
+      )}
 </ScrollView>
 </View>
 );
